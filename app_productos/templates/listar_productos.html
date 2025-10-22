@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block titulo %}Productos | Biblia{% endblock %}
+
+{% block contenido %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="text-dark">Productos Globales</h2>
+    <a href="{% url 'app_productos:crear_producto' %}" class="btn btn-primary">
+        <i class="bi bi-plus-circle"></i> Agregar Producto
+    </a>
+</div>
+
+<div class="row g-4">
+    {% for producto in productos %}
+    <div class="col-md-6 col-lg-4">
+        <div class="card shadow-sm h-100">
+            
+            {% if producto.foto_producto %}
+                <img src="{{ producto.foto_producto.url }}" class="card-img-top" alt="{{ producto.nombre }}">
+            {% else %}
+                <div class="card-img-top d-flex align-items-center justify-content-center bg-light card-img-placeholder">
+                    <i class="bi bi-journal-bookmark" style="font-size: 5rem; color: #6c757d;"></i>
+                </div>
+            {% endif %}
+            <div class="card-body">
+                <h5 class="card-title">{{ producto.nombre }}</h5>
+                <p class="card-text text-muted">
+                    <i class="bi bi-upc-scan"></i> ISBN: {{ producto.isbn|default:"N/A" }} <br>
+                    <i class="bi bi-cash-coin"></i> Precio: ${{ producto.precio_base_usd }}
+                </p>
+                <a href="{% url 'app_productos:detalle_producto' producto.id %}" class="btn btn-outline-primary w-100">
+                    Ver Detalles e Inventario
+                </a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="alert alert-info text-center">
+            <i class="bi bi-emoji-frown"></i> No hay productos registrados.
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
